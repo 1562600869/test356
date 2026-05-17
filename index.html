@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市生活服务聚合平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏙️ 城市生活服务聚合平台</h1>
+            <nav>
+                <button class="nav-btn active" data-page="home">首页</button>
+                <button class="nav-btn" data-page="categories">服务分类</button>
+                <button class="nav-btn" data-page="provider-register">服务商入驻</button>
+                <button class="nav-btn" data-page="price-compare">价格比价</button>
+                <button class="nav-btn" data-page="my-orders">我的订单</button>
+                <button class="nav-btn" data-page="holidays">节假日管理</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <h2>便捷生活，一键直达</h2>
+                <p>家政、美食、健康、教育，全方位城市服务</p>
+            </div>
+
+            <div class="section">
+                <h3>📍 附近推荐</h3>
+                <div class="filter-bar">
+                    <input type="text" id="filter-city" placeholder="输入城市（如：北京）">
+                    <input type="text" id="filter-district" placeholder="输入区域（如：朝阳）">
+                    <button id="btn-filter-nearby">搜索附近服务商</button>
+                </div>
+                <div id="nearby-providers" class="provider-grid"></div>
+            </div>
+
+            <div class="section">
+                <h3>🔥 热门服务分类</h3>
+                <div id="category-grid" class="category-grid"></div>
+            </div>
+        </section>
+
+        <section id="page-categories" class="page">
+            <div class="filter-bar">
+                <select id="category-select">
+                    <option value="">全部分类</option>
+                </select>
+                <select id="service-type-select">
+                    <option value="">全部服务</option>
+                </select>
+                <input type="text" id="search-city" placeholder="城市">
+                <input type="text" id="search-district" placeholder="区域">
+                <button id="btn-search">搜索</button>
+            </div>
+            <div id="providers-list" class="provider-grid"></div>
+        </section>
+
+        <section id="page-provider-register" class="page">
+            <div class="form-container">
+                <h2>服务商入驻</h2>
+                <form id="provider-form">
+                    <div class="form-group">
+                        <label>服务商名称 *</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>服务分类 *</label>
+                            <select name="category" id="register-category" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>服务类型 *</label>
+                            <select name="service_type" id="register-service-type" required></select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>城市 *</label>
+                            <input type="text" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label>区域 *</label>
+                            <input type="text" name="district" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>价格（分）*</label>
+                            <input type="number" name="price" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>工作时间 *</label>
+                            <input type="text" name="work_hours" placeholder="如：09:00-18:00" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>资质证书URL</label>
+                        <input type="url" name="cert_url" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label>节假日加价比例（%）</label>
+                        <input type="number" name="holiday_markup" min="0" max="100" value="0">
+                        <small>节假日期间自动按此比例加价</small>
+                    </div>
+                    <button type="submit" class="btn-primary">提交入驻</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="page-price-compare" class="page">
+            <h2>价格比价</h2>
+            <div class="filter-bar">
+                <select id="compare-category">
+                    <option value="">选择分类</option>
+                </select>
+                <select id="compare-service-type">
+                    <option value="">选择服务</option>
+                </select>
+                <button id="btn-compare">比价</button>
+            </div>
+            <div id="compare-results"></div>
+        </section>
+
+        <section id="page-my-orders" class="page">
+            <div class="filter-bar">
+                <input type="text" id="order-user-name" placeholder="输入您的姓名查询订单">
+                <button id="btn-search-orders">查询订单</button>
+            </div>
+            <div id="orders-list"></div>
+        </section>
+
+        <section id="page-holidays" class="page">
+            <h2>节假日管理</h2>
+            <div class="form-container" style="margin-bottom: 30px;">
+                <h3>添加节假日</h3>
+                <form id="holiday-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>日期 *</label>
+                            <input type="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>节假日名称 *</label>
+                            <input type="text" name="name" placeholder="如：元旦" required>
+                        </div>
+                        <div class="form-group">
+                            <label>加价比例（%）*</label>
+                            <input type="number" name="surcharge_rate" min="0" max="100" value="20" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">添加</button>
+                </form>
+            </div>
+            <div id="holidays-list"></div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
